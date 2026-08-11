@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.content-pane').forEach((pane) => {
       pane.classList.toggle('is-active', pane.id === `pane-${target}`);
     });
+
+    // 선택된 하위메뉴가 속한 상위 그룹에 맞춰 상단 GNB 활성 표시도 갱신
+    const gnbTarget = (parentItem || clicked).dataset.target;
+    document.querySelectorAll('.gnb-menu a[data-target]').forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.target === gnbTarget);
+    });
   }
 });
 
