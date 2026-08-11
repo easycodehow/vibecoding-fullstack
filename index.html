@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easy AI Code</title>
+  <!-- Pretendard 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 헤더 -->
+  <header class="site-header">
+    <nav class="gnb container">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">FULL STACK</span>
+        <span class="logo-title">AI Coding</span>
+      </a>
+      <ul class="gnb-menu">
+        <li><a href="#">개발환경구축</a></li>
+        <li><a href="#">DB</a></li>
+        <li><a href="#">Web/App</a></li>
+        <!-- 추후 개발 예정 메뉴: 우선 숨김 처리 -->
+        <li class="is-hidden"><a href="board/board.html">커뮤니티</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main>
+    <!-- 사이드 메뉴 + 콘텐츠 -->
+    <section class="menu-section container">
+      <div class="content-layout">
+        <!-- 왼쪽 사이드 메뉴 -->
+        <aside class="side-menu">
+          <ul class="side-menu-list">
+            <li>
+              <button type="button" class="side-menu-item side-menu-item--parent is-active is-open" data-target="dev-env">
+                개발환경구축
+                <span class="menu-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </button>
+              <ul class="side-submenu-list is-open">
+                <li><button type="button" class="side-menu-item side-submenu-item is-active" data-target="dev-env-account">계정생성</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="dev-env-claude-code">클로드코드 설치</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="dev-env-git">Git 버전관리</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="dev-env-vercel">Vercel 배포</button></li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="side-menu-item side-menu-item--parent" data-target="db">
+                DB
+                <span class="menu-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </button>
+              <!-- 향후 실습 단계(3~5단계) 콘텐츠가 준비되면 하위메뉴 추가 예정 -->
+              <ul class="side-submenu-list">
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="db-what-is">데이터베이스(DB)란?</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="db-key-value">키(Key)와 벨류(Value)</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="db-website-example">웹사이트 예시</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="db-connection">DB 연결 구조</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="db-usage">DB 활용</button></li>
+              </ul>
+            </li>
+            <li>
+              <button type="button" class="side-menu-item side-menu-item--parent" data-target="webapp">
+                Web/App
+                <span class="menu-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </button>
+              <ul class="side-submenu-list">
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-web">웹(Web)이란?</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-app">앱(App)이란?</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-differences">웹 vs 앱 핵심 차이점</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-cases">실제 서비스 사례</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-dev-perspective">개발자 관점</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-choice">웹/앱 선택 기준</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-pwa">PWA 기술</button></li>
+                <li><button type="button" class="side-menu-item side-submenu-item" data-target="webapp-future">미래 전망</button></li>
+              </ul>
+            </li>
+            <!-- 추후 개발 예정 메뉴: 우선 숨김 처리 -->
+            <li class="is-hidden"><button type="button" class="side-menu-item" data-target="board">커뮤니티</button></li>
+          </ul>
+        </aside>
+
+        <!-- 오른쪽 콘텐츠 패널 -->
+        <div class="content-panel">
+          <div class="content-pane is-active" id="pane-dev-env-account">
+            <h3 class="content-pane__title">계정생성</h3>
+
+            <div class="guide-section">
+              <span class="guide-tag">학습</span>
+              <h4 class="guide-section__title">계정만들기 (모든 로그인 정보를 구글계정 하나로 일치시키기)</h4>
+              <ol class="guide-steps--nested">
+                <li>구글계정을 만든다.</li>
+                <li>깃허브(https://github.com) — 구글계정으로 GitHub 계정 만들고, 나머지는 깃허브 계정으로 가입</li>
+                <li>Supabase (https://supabase.com) — GitHub 계정으로 로그인</li>
+                <li>Vercel (https://vercel.com/) — GitHub 계정으로 로그인</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-dev-env-claude-code">
+            <h3 class="content-pane__title">클로드코드 설치</h3>
+
+            <div class="guide-section">
+              <span class="guide-tag">학습</span>
+              <h4 class="guide-section__title">설치</h4>
+              <ol class="guide-steps--nested">
+                <li>
+                  클로드코드를 설치하기 전
+                  <ul class="guide-list">
+                    <li>Git (https://git-scm.com/) 에서 Git for windows/x64 setup 다운받아서 기본설치한다</li>
+                  </ul>
+                </li>
+                <li>
+                  키보드에서 [윈도우키 + R] 누른다 → <code>powershell</code> 입력하면 창이 열림 → 다음 명령어 입력
+                  <p class="guide-section__desc"><strong>Windows</strong></p>
+                  <pre class="code-block"><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+                  <p class="guide-section__desc"><strong>Mac</strong></p>
+                  <pre class="code-block"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+                </li>
+                <li>
+                  파워셀을 닫았다가 다시 열고 버전 확인 (버전번호가 나오면 설치 성공)
+                  <pre class="code-block"><code>claude --version</code></pre>
+                </li>
+                <li>
+                  로그인
+                  <pre class="code-block"><code>claude
+claude --dangerously-skip-permissions   (명령에 질문하지 않게 실행)</code></pre>
+                </li>
+              </ol>
+            </div>
+
+            <div class="guide-section">
+              <span class="guide-tag">학습</span>
+              <h4 class="guide-section__title">설치후</h4>
+
+              <p class="guide-section__desc"><strong>■ 인증하기</strong></p>
+              <ul class="guide-list">
+                <li>claude (클로드코드 최초 실행 - 자동으로 인증 시작)</li>
+                <li>"Claude account with subscription" 1번 선택 후 링크(Ctrl + click)를 클릭 (기본은 자동열림)</li>
+                <li>브라우저에서 Anthropic(claude.ai) 계정으로 로그인</li>
+                <li>"Authorize Claude Code" 버튼 클릭</li>
+                <li>브라우저 인증 후 터미널에 "Logged in as (이메일)" 과 "Login successful." 메시지가 표시되고 Enter를 누르면 완료</li>
+              </ul>
+
+              <p class="guide-section__desc"><strong>■ 여러컴퓨터에서 클로드코드 사용하기</strong></p>
+              <p class="guide-section__desc">위의 1~4단계를 그대로 반복하고 같은 Claude.ai 계정으로 로그인</p>
+
+              <p class="guide-section__desc"><strong>■ 비주얼스튜디오에서 클로드코드 사용하기</strong></p>
+              <ul class="guide-list">
+                <li>VS Code 실행후 프로젝트 폴더 열기</li>
+                <li>상단 메뉴: 터미널 → 새 터미널 → <code>claude --dangerously-skip-permissions</code> (명령에 질문하지 않게 실행)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-dev-env-git">
+            <h3 class="content-pane__title">Git 버전관리</h3>
+
+            <div class="guide-section">
+              <span class="guide-tag">학습</span>
+              <h4 class="guide-section__title">완성된 프로젝트를 깃에 업로드하기</h4>
+
+              <p class="guide-section__desc"><strong>깃허브 토큰(최초1회) 발급받기</strong></p>
+              <ol class="guide-steps--nested">
+                <li>깃허브사이트에서 우측 상단 프로필 아이콘 클릭</li>
+                <li>왼쪽 사이드바 맨 아래 Developer settings 클릭</li>
+                <li>Personal access tokens → Tokens (classic)</li>
+                <li>Generate new token (classic) 클릭</li>
+                <li>Expiration → No expiration 선택</li>
+                <li>repo 체크 ✅</li>
+                <li>맨 아래 Generate token 클릭</li>
+                <li>토큰 복사해서 메모장에 저장</li>
+              </ol>
+              <p class="guide-note">
+                ※ repo는 Repository(저장소)의 줄임말이며 repo 체크하면 할 수 있는 것<br>
+                - 저장소에 코드 올리기/내려받기<br>
+                - 저장소 생성/삭제<br>
+                - 파일 읽기/쓰기
+              </p>
+
+              <p class="guide-section__desc"><strong>깃허브 저장소 만들기</strong></p>
+              <p class="guide-section__desc">
+                GitHub 깃허브 저장소를 만드는 것은 권한문제로 클로드코드가 대신해주지 않는다.
+                수동 작업시 파일을 직접올렸다면 저장소의 주소를 클로드에게 주어서 깃을 초기화하고 파일을 업로드 한다. 깃허브에서 최초 한번은 토큰을 발급받아야 한다.
+              </p>
+              <ol class="guide-steps--nested">
+                <li>깃허브(https://github.com) 접속 및 로그인</li>
+                <li>우측 상단 + 클릭 → New repository</li>
+                <li>저장소 이름지정, Public선택</li>
+                <li>Create repository 클릭</li>
+              </ol>
+              <p class="guide-note">
+                ★★ README를 체크절대 하지 말것 (깃허브가 자동으로 커밋해버리면 클로드코드가 만든 내 컴퓨터에 있는 파일이 커밋이 안됨)
+              </p>
+
+              <p class="guide-section__desc"><strong>클로드코드에게 깃허브 업로드 요청하기</strong></p>
+              <ul class="guide-list">
+                <li>
+                  ▶ 비주얼스튜디오에서 프로젝트폴더위치에서 클로드코드에게 요청한다.
+                  <pre class="code-block"><code>이 프로젝트를 깃허브에 올려줘.
+저장소 주소: https://github.com/easycodehow/vibeweb.git
+토큰: 깃허브에서 발급받은 토큰</code></pre>
+                </li>
+                <li>
+                  ▶ 이미 Git은 되어있는데 GitHub에만 올리고 싶을 때 클로드코드에게 요청 :
+                  <pre class="code-block"><code>이 프로젝트를 GitHub의 ㅇㅇㅇ저장소에 푸시해줘.</code></pre>
+                </li>
+                <li>
+                  ▶ 클로드코드가 하는 일
+                  <ul class="guide-list">
+                    <li>git init</li>
+                    <li>.gitignore 생성</li>
+                    <li>첫 커밋</li>
+                    <li>GitHub에 새 저장소 생성</li>
+                    <li>연결 및 푸시까지 모두 자동으로 해줌</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+
+            <div class="guide-section">
+              <span class="guide-tag">최종</span>
+              <h4 class="guide-section__title">깃사용</h4>
+              <ul class="guide-list">
+                <li>매 페이지 완성때마다 commit</li>
+                <li>하루 마무리할때 commit + push</li>
+                <li>그 컴퓨터에서 처음 작업한다면 최초에 단 한번은 clone</li>
+                <li>그 이후 같은 컴퓨터라면 최신코드를 받아오고자 할때 마다 pull</li>
+              </ul>
+              <pre class="code-block"><code>git pull                          //최신 코드 받기
+
+//변경사항 저장하고 원격저장소에 올리기
+git add .
+git commit -m "작업 완료"
+git push</code></pre>
+              <p class="guide-note">
+                주의 : .env파일은 따로 저장해서 가지고 다닐것.<br>
+                프로젝트 폴더에 .env파일 넣고 Supabase 의 URL과 KEY입력한다.<br>
+                .env파일은 .gitignore에 있어서 깃허브에 안 올라감
+              </p>
+
+              <p class="guide-section__desc"><strong>▣ 컴퓨터가 바뀌었다면 Clone을 하고 같은 컴퓨터지만 작업이 종료되었다가 시작한다면 Pull</strong></p>
+
+              <p class="guide-section__desc"><strong>▣ 다른날 같은 컴퓨터에서 작업시</strong></p>
+              <ul class="guide-list">
+                <li>다른 곳에서 작업한 내용이 있을 수 있으니 항상 pull 먼저!</li>
+                <li>작업시작 전 "최신 변경사항 pull해줘"</li>
+                <li>작업종료 후 "커밋하고 푸쉬해줘"</li>
+              </ul>
+
+              <p class="guide-section__desc"><strong>▣ 다른 컴퓨터에서 작업을 처음 시작할때: 클론(Clone)</strong></p>
+              <ol class="guide-steps--nested">
+                <li>새폴더 만들고 비주얼스튜디오에서 연다</li>
+                <li>터미널에서 클로드코드실행</li>
+                <li>
+                  클로드코드에게 요청 "GitHub 저장소 https://github.com/아이디/프로젝트명 을 현재 폴더에 클론해줘"
+                  <ul class="guide-list">
+                    <li>내 컴퓨터에 프로젝트명의 폴더 생성되고 git의 모든 폴더와 파일이 다운로드 된다.</li>
+                    <li>이때 .env.local (환경변수) 파일은 제외된다.</li>
+                    <li>환경변수가 필요한 파일이라면 만들어 달라고 지시하면 프로젝트 폴더에 생성된다</li>
+                  </ul>
+                </li>
+                <li>작업 완료 후 작업한 내용을 커밋하고 푸시 할것을 지시</li>
+              </ol>
+
+              <p class="guide-section__desc"><strong>참고) 클로드코드가 하는 일을 내가 직접한다면?</strong></p>
+              <pre class="code-block"><code>git init                                                     // Git 저장소 초기화
+git add .                                                     // 모든 파일 스테이징
+git commit -m "Initial commit: 프로젝트 구조 생성"              // 첫 커밋
+git branch -M main                                            // 기본 브랜치 이름을 main으로 변경
+git remote add origin https://github.com/username/my-portfolio-site.git
+git push -u origin main                                       // 원격 저장소에 푸시</code></pre>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-dev-env-vercel">
+            <h3 class="content-pane__title">Vercel 배포</h3>
+
+            <div class="guide-section">
+              <span class="guide-tag">학습</span>
+              <ol class="guide-steps--nested">
+                <li>Vercel 접속 (vercel.com)</li>
+                <li>GitHub 계정으로 로그인</li>
+                <li>"Add New" → "Project" 클릭</li>
+                <li>GitHub 저장소의 목록이 보이며 선택하고 "Import" 클릭</li>
+                <li>설정 확인 (기본값 그대로 OK)</li>
+                <li>"Deploy" 클릭</li>
+                <li>배포된 홈페이지 주소를 즐겨찾기 해둔다</li>
+              </ol>
+
+              <h4 class="guide-subtitle">이후 업데이트</h4>
+              <p class="guide-section__desc">Vercel은 GitHub에 push되면 자동으로 재배포되니까 이후엔 GitHub에만 올리면 끝</p>
+              <p class="guide-section__desc">이후 작업진행될때마다 커밋하고 그날의 작업이 완료되는 시점에 푸쉬한다.</p>
+            </div>
+          </div>
+          <div class="content-pane" id="pane-db-what-is">
+            <h3 class="content-pane__title">데이터베이스(DB)란?</h3>
+            <p class="content-pane__desc">웹 개발에서 데이터베이스의 역할과 구조를 이해하고, 실무에서 어떻게 활용되는지 학습합니다.</p>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">
+                데이터베이스는 웹사이트에서 정보를 체계적으로 저장하고 관리하는 시스템입니다. 쉽게 말해 <strong>디지털 서랍장</strong>과 같은 역할을 합니다.
+              </p>
+              <p class="guide-section__desc">
+                사실 우리는 일상에서도 이미 데이터베이스와 같은 방식으로 정보를 정리하고 있습니다. 친구들의 정보를 표로 만든다면 다음과 같이 정리할 수 있습니다.
+              </p>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>이름</th><th>나이</th><th>성별</th><th>별명</th><th>취미</th><th>성격</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>김민수</td><td>25</td><td>남</td><td>민수형</td><td>게임, 영화</td><td>활발함</td></tr>
+                    <tr><td>이지은</td><td>23</td><td>여</td><td>지은이</td><td>독서, 요리</td><td>차분함</td></tr>
+                    <tr><td>박철호</td><td>27</td><td>남</td><td>철호</td><td>운동, 음악</td><td>외향적</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="guide-section__desc">쇼핑몰의 상품 정보도 같은 방식으로 정리할 수 있습니다.</p>
+
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>상품명</th><th>브랜드</th><th>칼로리</th><th>당분</th><th>카페인</th><th>가격</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>코카콜라</td><td>코카콜라</td><td>139kcal</td><td>35g</td><td>있음</td><td>1,500원</td></tr>
+                    <tr><td>제로콜라</td><td>코카콜라</td><td>0kcal</td><td>0g</td><td>있음</td><td>1,500원</td></tr>
+                    <tr><td>오렌지주스</td><td>미닛메이드</td><td>180kcal</td><td>42g</td><td>없음</td><td>2,000원</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="guide-note">
+                💡 데이터베이스는 이런 표들의 <strong>디지털 버전</strong>입니다.<br>
+                "사람 정보 표"는 웹사이트의 회원 테이블이 되고, "음료수 정보 표"는 쇼핑몰의 상품 테이블이 됩니다. 웹 개발에서는 이런 표들을 컴퓨터가 자동으로 관리하고 검색할 수 있게 만듭니다.
+              </p>
+
+              <div class="guide-card-grid guide-card-grid--2col">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">엑셀 (우리가 아는 방식)</h5>
+                  <ul class="guide-card__list">
+                    <li><strong>행(Row)</strong>: 각각의 데이터</li>
+                    <li><strong>열(Column)</strong>: 데이터의 종류</li>
+                    <li>예시: 이름, 나이, 전화번호</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">데이터베이스 (웹에서 사용)</h5>
+                  <ul class="guide-card__list">
+                    <li><strong>레코드(Record)</strong>: 각각의 데이터</li>
+                    <li><strong>필드(Field)</strong>: 데이터의 종류</li>
+                    <li>예시: 회원정보, 게시물, 댓글</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-db-key-value">
+            <h3 class="content-pane__title">키(Key)와 벨류(Value)</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">데이터베이스의 핵심은 "키-벨류" 구조입니다. 엑셀의 열 제목과 셀 내용의 관계와 동일합니다.</p>
+
+              <p class="guide-example">
+                <strong>일상생활 예시로 이해하기</strong><br>
+                "홍길동의 전화번호를 찾아달라"고 요청받았다고 생각해봅시다. 우리는 먼저 <strong>이름(키)</strong>이 "홍길동(벨류)"인 사람을 찾고, 그 사람의 <strong>연락처(키)</strong>에서 "010-1234-1234(벨류)"를 가져옵니다. 이것이 바로 키-벨류 방식으로 데이터를 찾는 과정입니다.
+              </p>
+
+              <p class="guide-section__desc">전화번호부 테이블로 예를 들면 다음과 같습니다.</p>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>ID</th><th>name (키)</th><th>address (키)</th><th>email (키)</th><th>phone (키)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td>김철수</td><td>부산시 해운대구</td><td>kim@email.com</td><td>010-5678-5678</td></tr>
+                    <tr><td>2</td><td>이영희</td><td>대구시 중구</td><td>lee@email.com</td><td>010-9999-8888</td></tr>
+                    <tr><td>3</td><td>홍길동</td><td>서울시 강남구</td><td>hong@email.com</td><td>010-1234-1234</td></tr>
+                    <tr><td>4</td><td>박민수</td><td>인천시 남동구</td><td>park@email.com</td><td>010-1111-2222</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="guide-note">
+                💡 전화번호를 찾는 과정 (키-벨류 검색)<br>
+                1단계: "홍길동의 전화번호는?" 질문 → 2단계: name(키)이 "홍길동"(벨류)인 행을 찾기 → 3단계: 해당 행의 phone(키)에서 "010-1234-1234"(벨류)를 가져오기<br>
+                이것이 바로 데이터베이스에서 키-벨류로 정보를 검색하는 기본 원리입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-db-website-example">
+            <h3 class="content-pane__title">웹사이트 예시</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">
+                페이스북, 인스타그램, 네이버 등에서 "마이페이지"를 클릭했을 때 데이터베이스가 어떻게 작동하는지 구체적으로 살펴보겠습니다.
+              </p>
+
+              <div class="guide-card-grid">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">1단계: 클릭</h5>
+                  <ul class="guide-card__list">
+                    <li>"마이페이지" 버튼 클릭</li>
+                    <li>로그인 상태에서 내 ID 확인</li>
+                    <li>웹사이트가 "누구"의 정보를 보여줘야 하는지 파악</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">2단계: DB 검색</h5>
+                  <ul class="guide-card__list">
+                    <li>회원 테이블에서 내 정보 검색</li>
+                    <li>이름, 이메일, 프로필 사진 조회</li>
+                    <li>게시물 테이블에서 내가 쓴 글</li>
+                    <li>친구 테이블에서 팔로워 수</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">3단계: 완성</h5>
+                  <ul class="guide-card__list">
+                    <li>내 프로필 정보 표시</li>
+                    <li>내가 작성한 글 목록</li>
+                    <li>친구/팔로워 수</li>
+                    <li>"홍길동님 환영합니다" 메시지</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="guide-note">
+                ✅ 핵심 포인트: 모든 웹페이지는 데이터베이스와 연결되어 있습니다.<br>
+                마이페이지 = 회원 테이블 + 게시물 테이블 + 활동 테이블<br>
+                뉴스기사 = 기사 테이블 + 기자 테이블 + 언론사 테이블<br>
+                상품목록 = 상품 테이블 + 이미지 테이블 + 재고 테이블<br>
+                상품상세 = 상품 테이블 + 리뷰 테이블 + 주문 테이블<br>
+                우리가 보는 모든 웹페이지는 실시간으로 데이터베이스에서 정보를 가져와서 만들어집니다. 이것이 바로 <strong>동적 웹사이트</strong>의 핵심 원리입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-db-connection">
+            <h3 class="content-pane__title">DB 연결 구조</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">
+                전문 개발자가 아니어도 데이터베이스 연결 구조까지 이해한다면, 단순히 화면만 만드는 사람에서 '기획과 개발을 함께 아는 사람'으로 한 단계 올라설 수 있습니다. 특히 협업이나 취업 상황에서 유리한 포지션을 차지하게 됩니다.
+              </p>
+
+              <p class="guide-note">
+                ✅ 다른 사람과 차별화되는 포인트<br>
+                <strong>UI/UX 구조 설계 능력</strong>: DB에 "작성시간" 필드가 없는데 화면에 "작성시간" 요소를 넣는 실수 방지<br>
+                <strong>입력 폼 페이지 기획 전문성</strong>: 어떤 데이터를 수집해야 하고, DB 테이블 구조에 맞는 폼을 설계할 수 있음<br>
+                <strong>개발팀과의 소통 능력</strong>: "이 기능 구현 가능한가요?" 질문 없이도 현실적인 제안이 가능<br>
+                <strong>데이터 흐름 이해</strong>: 사용자 입력 → DB 저장 → 화면 출력 전체 과정을 고려한 설계
+              </p>
+
+              <div class="guide-card-grid guide-card-grid--2col">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">기획/디자인 업무에서 차별화</h5>
+                  <ul class="guide-card__list">
+                    <li>실제 작동하는 화면을 제안 가능</li>
+                    <li>"이 데이터는 어디서 가져오나요?" 질문에 정확한 답변</li>
+                    <li>개발자와 소통 시 전문성 인정</li>
+                    <li>기획 + 간단한 구현까지 가능한 인재</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">클라이언트 미팅에서 강점</h5>
+                  <ul class="guide-card__list">
+                    <li>"이 기능 구현 가능한가요?" 질문에 정확한 답변</li>
+                    <li>기획 단계에서 기술적 한계 미리 파악</li>
+                    <li>현실적인 제안서 작성 가능</li>
+                    <li>개발 일정과 비용 산정에 도움</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-db-usage">
+            <h3 class="content-pane__title">DB 활용</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">이론을 바탕으로 실제로 다음과 같은 기능들을 구현해볼 예정입니다.</p>
+
+              <div class="guide-card-grid">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">커뮤니티 사이트</h5>
+                  <ul class="guide-card__list">
+                    <li>회원가입/로그인</li>
+                    <li>게시물 작성/조회</li>
+                    <li>댓글 시스템</li>
+                    <li>실시간 업데이트</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">포트폴리오 방명록</h5>
+                  <ul class="guide-card__list">
+                    <li>방문자 방명록</li>
+                    <li>실시간 방명록 표시</li>
+                    <li>작성 시간 자동 기록</li>
+                    <li>반응형 디자인</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">고급 기능 맛보기</h5>
+                  <ul class="guide-card__list">
+                    <li>별점 시스템</li>
+                    <li>실시간 채팅</li>
+                    <li>설문조사 사이트</li>
+                    <li>자동 배포</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="content-pane" id="pane-webapp-web">
+            <h3 class="content-pane__title">웹(Web)이란?</h3>
+            <p class="content-pane__desc">웹과 앱의 기본 개념부터 기술적 차이점까지, 개발자라면 반드시 알아야 할 핵심 지식을 체계적으로 학습합니다.</p>
+            <ul class="guide-list">
+              <li><strong>기본 개념 정립</strong> - 웹과 앱의 정확한 정의와 차이점</li>
+              <li><strong>기술적 이해</strong> - 동작 원리와 개발 방식의 구체적 차이</li>
+              <li><strong>실무 관점</strong> - 프로젝트 선택 시 고려해야 할 요소들</li>
+              <li><strong>미래 전망</strong> - 웹과 앱 기술의 발전 방향</li>
+            </ul>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">웹은 인터넷 브라우저를 통해 접근하는 서비스로, URL을 입력하면 바로 이용할 수 있는 온라인 서비스입니다.</p>
+
+              <div class="guide-card-grid">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">접근 방식</h5>
+                  <ul class="guide-card__list">
+                    <li>브라우저 기반: Chrome, Safari, Firefox</li>
+                    <li>URL 주소로 접근</li>
+                    <li>설치 불필요</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">기술 스택</h5>
+                  <ul class="guide-card__list">
+                    <li>웹 표준 기술: HTML, CSS, JavaScript</li>
+                    <li>프론트엔드: React, Vue, Angular</li>
+                    <li>서버: Node.js, Python 등</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">플랫폼</h5>
+                  <ul class="guide-card__list">
+                    <li>크로스 플랫폼: 모든 기기에서 동일</li>
+                    <li>운영체제 무관</li>
+                    <li>반응형 디자인 적용</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-app">
+            <h3 class="content-pane__title">앱(App)이란?</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">앱은 모바일 기기나 데스크톱에 설치하여 사용하는 응용 프로그램으로, 해당 플랫폼에 최적화된 성능과 기능을 제공합니다.</p>
+
+              <div class="guide-card-grid guide-card-grid--2col">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">네이티브 앱 (Native App)</h5>
+                  <ul class="guide-card__list">
+                    <li>플랫폼 전용 개발</li>
+                    <li>iOS: Swift, Objective-C</li>
+                    <li>Android: Kotlin, Java</li>
+                    <li>최고 성능과 사용자 경험</li>
+                    <li>기기 기능 완전 활용 가능</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">하이브리드 앱</h5>
+                  <ul class="guide-card__list">
+                    <li>웹 + 네이티브</li>
+                    <li>React Native, Flutter</li>
+                    <li>한 번 개발로 멀티 플랫폼</li>
+                    <li>개발 비용 절약</li>
+                    <li>성능은 네이티브보다 낮음</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-differences">
+            <h3 class="content-pane__title">웹 vs 앱 핵심 차이점</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">실무에서 가장 중요한 차이점들을 구체적인 예시와 함께 비교해보겠습니다.</p>
+
+              <p class="guide-example">
+                <strong>1. 설치와 접근성</strong><br>
+                <strong>웹</strong>: google.com 주소 입력 → 바로 이용<br>
+                <strong>앱</strong>: 앱스토어/플레이스토어 → 다운로드 → 설치 → 이용<br>
+                실제 예시: 유튜브 웹은 youtube.com으로 즉시 접근하지만, 유튜브 앱은 스토어에서 설치 후 이용해야 합니다.
+              </p>
+
+              <p class="guide-note">
+                <strong>2. 성능과 속도</strong><br>
+                <strong>웹</strong>: 매번 서버에서 데이터 다운로드<br>
+                <strong>앱</strong>: 기본 파일은 기기에 저장, 필요한 데이터만 다운로드<br>
+                체감 차이: 인스타그램 웹은 페이지 로딩 시간이 2~3초 걸리지만, 인스타그램 앱은 즉시 화면이 표시되고 콘텐츠만 로딩됩니다.
+              </p>
+
+              <p class="guide-warning">
+                <strong>3. 기기 기능 활용</strong><br>
+                <strong>웹</strong>: 브라우저가 허용하는 기능만 사용 가능<br>
+                <strong>앱</strong>: 카메라, GPS, 연락처, 알림 등 모든 기능을 자유롭게 사용<br>
+                구체적 예시: 푸시 알림은 앱은 완벽 지원하지만 웹은 제한적이고, 오프라인 기능도 앱은 가능하지만 웹은 제한적입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-cases">
+            <h3 class="content-pane__title">실제 서비스 사례</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">우리가 자주 사용하는 서비스들을 통해 웹과 앱의 차이를 구체적으로 살펴보겠습니다.</p>
+
+              <div class="guide-card-grid guide-card-grid--2col">
+                <div class="guide-card">
+                  <h5 class="guide-card__title">YouTube</h5>
+                  <p class="guide-section__desc"><strong>웹 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>브라우저에서 youtube.com</li>
+                    <li>화면 공유, 큰 화면 시청에 유리</li>
+                    <li>백그라운드 재생 제한</li>
+                  </ul>
+                  <p class="guide-section__desc"><strong>앱 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>설치 후 이용</li>
+                    <li>오프라인 다운로드 가능</li>
+                    <li>백그라운드 재생 지원</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <h5 class="guide-card__title">Instagram</h5>
+                  <p class="guide-section__desc"><strong>웹 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>기본적인 피드 보기만 가능</li>
+                    <li>사진 업로드 제한적</li>
+                    <li>스토리, DM 기능 제한</li>
+                  </ul>
+                  <p class="guide-section__desc"><strong>앱 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>카메라 직접 연동</li>
+                    <li>실시간 알림</li>
+                    <li>모든 기능 완벽 지원</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <h5 class="guide-card__title">쿠팡</h5>
+                  <p class="guide-section__desc"><strong>웹 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>큰 화면에서 상품 비교 편리</li>
+                    <li>키보드 입력 편리</li>
+                    <li>여러 탭으로 비교 쇼핑</li>
+                  </ul>
+                  <p class="guide-section__desc"><strong>앱 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>위치 기반 배송 정보</li>
+                    <li>바코드 스캔 기능</li>
+                    <li>푸시 알림으로 할인 정보</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <h5 class="guide-card__title">은행 서비스</h5>
+                  <p class="guide-section__desc"><strong>웹 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>인터넷 뱅킹</li>
+                    <li>큰 화면에서 자세한 내역 확인</li>
+                    <li>복잡한 업무 처리에 적합</li>
+                  </ul>
+                  <p class="guide-section__desc"><strong>앱 버전</strong></p>
+                  <ul class="guide-card__list">
+                    <li>지문, 얼굴 인식 로그인</li>
+                    <li>간편 송금, 계좌 조회</li>
+                    <li>위치 기반 ATM 찾기</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-dev-perspective">
+            <h3 class="content-pane__title">개발자 관점</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">실제로 웹과 앱을 개발할 때 고려해야 할 기술적 차이점들을 살펴보겠습니다.</p>
+
+              <div class="guide-card-grid guide-card-grid--2col">
+                <div class="guide-card">
+                  <h5 class="guide-card__title">웹 개발</h5>
+                  <p class="guide-section__desc"><strong>장점</strong></p>
+                  <ul class="guide-card__list">
+                    <li>배포 즉시 모든 사용자가 업데이트</li>
+                    <li>한 번 개발로 모든 플랫폼 지원</li>
+                    <li>검색 엔진 최적화(SEO) 가능</li>
+                    <li>개발 비용이 상대적으로 저렴</li>
+                  </ul>
+                  <p class="guide-section__desc"><strong>단점</strong></p>
+                  <ul class="guide-card__list">
+                    <li>브라우저 호환성 문제</li>
+                    <li>인터넷 연결 필수</li>
+                    <li>기기 기능 활용 제한</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <h5 class="guide-card__title">앱 개발</h5>
+                  <p class="guide-section__desc"><strong>장점</strong></p>
+                  <ul class="guide-card__list">
+                    <li>최적화된 성능과 사용자 경험</li>
+                    <li>오프라인에서도 기본 기능 사용</li>
+                    <li>기기의 모든 기능 활용 가능</li>
+                    <li>보안성이 상대적으로 높음</li>
+                  </ul>
+                  <p class="guide-section__desc"><strong>단점</strong></p>
+                  <ul class="guide-card__list">
+                    <li>플랫폼별 개발 필요 (iOS, Android)</li>
+                    <li>앱스토어 심사 과정 필요</li>
+                    <li>업데이트 시 사용자 동의 필요</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-choice">
+            <h3 class="content-pane__title">웹/앱 선택 기준</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">실무에서 프로젝트를 시작할 때 웹과 앱 중 어떤 것을 선택해야 할지 결정하는 기준을 알아보겠습니다.</p>
+
+              <p class="guide-note">
+                <strong>웹을 선택하는 경우</strong><br>
+                정보 제공이 주목적: 회사 홈페이지, 블로그, 뉴스 사이트<br>
+                예산과 시간이 제한적: 스타트업, 개인 프로젝트<br>
+                검색 노출이 중요: 마케팅, 브랜딩이 핵심<br>
+                데스크톱 사용자 비중이 높음: B2B 서비스, 관리 도구<br>
+                대표 사례: 네이버 블로그, 티스토리, 회사 홈페이지
+              </p>
+
+              <p class="guide-example">
+                <strong>앱을 선택하는 경우</strong><br>
+                자주 사용하는 서비스: 소셜미디어, 게임, 음악 스트리밍<br>
+                기기 기능 활용이 필수: 카메라, GPS, 알림이 핵심<br>
+                보안이 중요: 금융, 결제, 개인정보 처리<br>
+                빠른 반응성이 필요: 실시간 채팅, 게임<br>
+                대표 사례: 카카오톡, 인스타그램, 배달의민족, 토스
+              </p>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-pwa">
+            <h3 class="content-pane__title">PWA 기술</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">PWA(Progressive Web App)는 웹 기술로 만들지만 앱처럼 동작하는 새로운 형태의 서비스입니다.</p>
+
+              <div class="guide-card-grid">
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">앱처럼 설치</h5>
+                  <ul class="guide-card__list">
+                    <li>웹사이트를 홈 화면에 추가하여 앱처럼 사용할 수 있음</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">오프라인 동작</h5>
+                  <ul class="guide-card__list">
+                    <li>인터넷 연결이 없어도 기본 기능 사용 가능</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <span class="guide-card__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                  <h5 class="guide-card__title">푸시 알림</h5>
+                  <ul class="guide-card__list">
+                    <li>앱처럼 푸시 알림을 보낼 수 있음</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="guide-note">
+                <strong>PWA 실제 사례</strong><br>
+                트위터: 앱 대신 PWA 버전을 주력으로 사용<br>
+                스타벅스: PWA로 주문과 결제 시스템 구현<br>
+                핀터레스트: PWA 도입 후 사용자 참여도 60% 증가<br>
+                인스타그램: 인터넷이 느린 지역을 위한 PWA 버전 제공
+              </p>
+            </div>
+          </div>
+
+          <div class="content-pane" id="pane-webapp-future">
+            <h3 class="content-pane__title">미래 전망</h3>
+
+            <div class="guide-section">
+              <p class="guide-section__desc">기술 발전과 함께 웹과 앱의 경계가 점점 모호해지고 있습니다. 미래 트렌드를 알아보겠습니다.</p>
+
+              <div class="guide-card-grid guide-card-grid--2col">
+                <div class="guide-card">
+                  <h5 class="guide-card__title">웹의 진화</h5>
+                  <ul class="guide-card__list">
+                    <li><strong>WebAssembly</strong>: 웹에서도 네이티브 수준 성능</li>
+                    <li><strong>Web APIs</strong>: 기기 기능 접근 범위 확대</li>
+                    <li><strong>PWA 발전</strong>: 앱스토어 없이도 앱 같은 경험</li>
+                    <li><strong>5G 확산</strong>: 네트워크 속도 한계 해결</li>
+                  </ul>
+                </div>
+                <div class="guide-card">
+                  <h5 class="guide-card__title">앱의 진화</h5>
+                  <ul class="guide-card__list">
+                    <li><strong>크로스플랫폼</strong>: 한 번 개발로 멀티 플랫폼</li>
+                    <li><strong>AI 통합</strong>: 개인화된 앱 경험</li>
+                    <li><strong>AR/VR 지원</strong>: 새로운 사용자 인터페이스</li>
+                    <li><strong>IoT 연동</strong>: 스마트 기기와 연결</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="content-pane" id="pane-board">
+            <h3 class="content-pane__title">커뮤니티</h3>
+            <p class="content-pane__desc">공지·자유 게시판으로 배우는 CRUD와 로그인 구현을 확인해보세요.</p>
+            <a href="board/board.html" class="btn btn-primary">게시판 바로가기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <p class="container">&copy; 2026 Easy AI Code. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
